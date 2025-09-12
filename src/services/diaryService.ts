@@ -1,7 +1,8 @@
-import dairyData from "../../data/diaryentries.json";
+import diaries from "../../data/entries";
+import { DiaryEntry } from "../types";
 
-const getEntries = () => {
-  return dairyData;
+const getEntries = (): DiaryEntry[] => {
+  return diaries;
 };
 
 const addDiary = () => {

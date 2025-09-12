@@ -10,7 +10,7 @@
       "noImplicitReturns": true,
       "noFallthroughCasesInSwitch": true,
       "esModuleInterop": true,
-      "resolveJsonModule": true
+      // "resolveJsonModule": true
     // File Layout
     // "rootDir": "./src",
     // "outDir": "./dist",
