@@ -14,6 +14,11 @@ const getRedactedEntries = (): RedactedDiaryEntry[] => {
   }));
 };
 
+const findById = (id: number): DiaryEntry | undefined => {
+  const entry = diaries.find((item) => item.id === id);
+  return entry;
+};
+
 const addDiary = () => {
   return null;
 };
@@ -21,5 +26,6 @@ const addDiary = () => {
 export default {
   getEntries,
   getRedactedEntries,
+  findById,
   addDiary,
 };
