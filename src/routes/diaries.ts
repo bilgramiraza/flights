@@ -19,8 +19,16 @@ router.get("/:id", (req, res: Response<DiaryEntry | { error: string }>) => {
   }
 });
 
-router.post("/", (_req, res) => {
-  return res.send("Saving a Diary Entry");
+router.post("/", (req, res) => {
+  const { date, weather, visibility, comment } = req.body;
+  const addedEntry = diaryService.addDiary({
+    date,
+    weather,
+    visibility,
+    comment,
+  });
+
+  return res.json(addedEntry);
 });
 
 export default router;
