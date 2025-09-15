@@ -1,5 +1,5 @@
 import diaries from "../../data/entries";
-import { DiaryEntry, RedactedDiaryEntry } from "../types";
+import { DiaryEntry, NewDiaryEntry, RedactedDiaryEntry } from "../types";
 
 const getEntries = (): DiaryEntry[] => {
   return diaries;
@@ -19,8 +19,14 @@ const findById = (id: number): DiaryEntry | undefined => {
   return entry;
 };
 
-const addDiary = () => {
-  return null;
+const addDiary = (newEntry: NewDiaryEntry): DiaryEntry => {
+  const newDiaryEntry = {
+    id: Math.max(...diaries.map((entry) => entry.id)) + 1,
+    ...newEntry,
+  };
+
+  diaries.push(newDiaryEntry);
+  return newDiaryEntry;
 };
 
 export default {
