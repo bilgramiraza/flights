@@ -1,6 +1,7 @@
 import express, { Response } from "express";
 import diaryService from "../services/diaryService";
 import { DiaryEntry, RedactedDiaryEntry } from "../types";
+import { toNewDiaryEntry } from "../utils";
 
 const router = express.Router();
 
@@ -20,15 +21,15 @@ router.get("/:id", (req, res: Response<DiaryEntry | { error: string }>) => {
 });
 
 router.post("/", (req, res) => {
-  const { date, weather, visibility, comment } = req.body;
-  const addedEntry = diaryService.addDiary({
-    date,
-    weather,
-    visibility,
-    comment,
-  });
-
-  return res.json(addedEntry);
+  try {
+    const newDiaryEntry = toNewDiaryEntry(req.body);
+    const addedEntry = diaryService.addDiary(newDiaryEntry);
+    return res.json(addedEntry);
+  } catch (error: unknown) {
+    let errorMsg = "Something's Wrong: ";
+    if (error instanceof Error) errorMsg += error.message;
+    return res.status(400).send(errorMsg);
+  }
 });
 
 export default router;
