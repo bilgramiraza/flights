@@ -2,6 +2,7 @@ import express, { Response } from "express";
 import diaryService from "../services/diaryService";
 import { DiaryEntry, RedactedDiaryEntry } from "../types";
 import { toNewDiaryEntry } from "../utils";
+import z from "zod";
 
 const router = express.Router();
 
@@ -26,9 +27,11 @@ router.post("/", (req, res) => {
     const addedEntry = diaryService.addDiary(newDiaryEntry);
     return res.json(addedEntry);
   } catch (error: unknown) {
-    let errorMsg = "Something's Wrong: ";
-    if (error instanceof Error) errorMsg += error.message;
-    return res.status(400).send(errorMsg);
+    if (error instanceof z.ZodError) {
+      return res.status(400).send({ error: error.issues });
+    } else {
+      return res.status(400).send({ error: "Unknown Error" });
+    }
   }
 });
 

@@ -1,3 +1,6 @@
+import z from "zod";
+import { newEntrySchema } from "./utils";
+
 export enum Weather {
   Sunny = "sunny",
   Rainy = "rainy",
@@ -21,6 +24,6 @@ export interface DiaryEntry {
   comment?: string;
 }
 
-export type NewDiaryEntry = Omit<DiaryEntry, "id">;
+export type NewDiaryEntry = z.infer<typeof newEntrySchema>;
 
 export type RedactedDiaryEntry = Omit<DiaryEntry, "comment">;
