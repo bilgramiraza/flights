@@ -1,5 +1,5 @@
 import z from "zod";
-import { NewDiaryEntry, Visibility, Weather } from "./types";
+import { Visibility, Weather } from "../types";
 
 export const newEntrySchema = z.object({
   date: z.iso.date(),
@@ -7,7 +7,3 @@ export const newEntrySchema = z.object({
   visibility: z.enum(Visibility),
   comment: z.string().optional(),
 });
-
-export const toNewDiaryEntry = (object: unknown): NewDiaryEntry => {
-  return newEntrySchema.parse(object);
-};
