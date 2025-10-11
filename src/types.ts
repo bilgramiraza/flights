@@ -1,5 +1,5 @@
 import z from "zod";
-import { newEntrySchema } from "./utils/utils";
+import { newEntrySchema } from "./utils/schema";
 
 export enum Weather {
   Sunny = "sunny",

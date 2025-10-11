@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-import { newEntrySchema } from "./utils";
+import { newEntrySchema } from "./schema";
 import z from "zod";
 
 export const newDiaryParser = (
