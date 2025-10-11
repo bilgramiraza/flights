@@ -1,8 +1,7 @@
-import express, { Response } from "express";
+import express, { Request, Response } from "express";
 import diaryService from "../services/diaryService";
-import { DiaryEntry, RedactedDiaryEntry } from "../types";
-import { toNewDiaryEntry } from "../utils";
-import z from "zod";
+import { DiaryEntry, NewDiaryEntry, RedactedDiaryEntry } from "../types";
+import { errorMiddleware, newDiaryParser } from "../utils/middleware";
 
 const router = express.Router();
 
@@ -21,18 +20,18 @@ router.get("/:id", (req, res: Response<DiaryEntry | { error: string }>) => {
   }
 });
 
-router.post("/", (req, res) => {
-  try {
-    const newDiaryEntry = toNewDiaryEntry(req.body);
-    const addedEntry = diaryService.addDiary(newDiaryEntry);
+router.post(
+  "/",
+  newDiaryParser,
+  (
+    req: Request<unknown, unknown, NewDiaryEntry>,
+    res: Response<DiaryEntry>,
+  ) => {
+    const addedEntry = diaryService.addDiary(req.body);
     return res.json(addedEntry);
-  } catch (error: unknown) {
-    if (error instanceof z.ZodError) {
-      return res.status(400).send({ error: error.issues });
-    } else {
-      return res.status(400).send({ error: "Unknown Error" });
-    }
-  }
-});
+  },
+);
+
+router.use(errorMiddleware);
 
 export default router;
